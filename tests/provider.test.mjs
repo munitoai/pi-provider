@@ -28,10 +28,10 @@ test("each provider registers chat models with an output limit and the input typ
   }
 });
 
-test("DeepSeek keeps reasoning and the standard EU prices", () => {
-  const model = providers.get("munito-eu").models.find(({ id }) => id === "deepseek-ai/deepseek-v4.1-flash-1017");
-  assert.ok(model);
+test("DeepSeek-V4.1-Flash-1214 comes first, with reasoning and the standard EU prices", () => {
+  const [model] = providers.get("munito-eu").models;
+  assert.equal(model.id, "deepseek-ai/deepseek-v4.1-flash-1214");
   assert.equal(model.reasoning, true);
   assert.deepEqual(model.input, ["text", "image"]);
-  assert.deepEqual(model.cost, { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0.3 });
+  assert.deepEqual(model.cost, { input: 0.3, output: 1.2, cacheRead: 0.01, cacheWrite: 0.3 });
 });
